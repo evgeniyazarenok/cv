@@ -1,18 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Евгений Азарёнок | Executive Profile</title>
-    
-    <!-- Подключаем Tailwind CSS -->
+
+
+    <!-- Подключаем Tailwind CSS для стилей -->
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Подключаем шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Подключаем React и Babel (чтобы React работал прямо в браузере) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     
     <style>
         :root { --bg-color: #050505; }
@@ -22,11 +27,9 @@
             color: #f5f5f5;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
-            margin: 0;
         }
         .font-display { font-family: 'Playfair Display', serif; }
         
-        /* Анимированный фон */
         .mesh-bg {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -40,20 +43,19 @@
             opacity: 0.95;
             animation: mesh-motion 30s ease-in-out infinite alternate;
         }
-
+    
         @keyframes mesh-motion {
             0% { transform: scale(1) translate(0, 0) rotate(0deg); }
             33% { transform: scale(1.1) translate(4%, -2%) rotate(2deg); }
             100% { transform: scale(1.15) translate(2%, 2%) rotate(0deg); }
         }
-
-        /* Анимации появления контента */
+    
         .role-content-enter { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+            from { opacity: 0; transform: translateY(50px); filter: blur(15px); }
             to { opacity: 1; transform: translateY(0); filter: blur(0); }
         }
-
+    
         .glass {
             background: rgba(255, 255, 255, 0.015);
             backdrop-filter: blur(40px);
@@ -61,10 +63,10 @@
             border: 1px solid rgba(255, 255, 255, 0.06);
             box-shadow: 0 40px 100px rgba(0,0,0,0.5);
         }
-        
         .text-glow { text-shadow: 0 0 60px rgba(255,255,255,0.15); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
     </style>
+
 <script type="importmap">
 {
   "imports": {
@@ -74,11 +76,149 @@
   }
 }
 </script>
+
 <link rel="stylesheet" href="/index.css">
 </head>
 <body>
     <div class="mesh-bg"></div>
     <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+    
+        const PROFILE_CONTENT = {
+            "Growth / CCO": {
+                title: "Head of Growth / CCO",
+                description: "Операционный руководитель роста. Строю и масштабирую системы выручки для растущих бизнесов.",
+                experience: ["MDP / BBDO — сделки 20+ млн ₽", "Dentsu / AdWatch — бюджеты 15–30 млн ₽/мес", "Консалтинг — масштабирование юнитов"],
+                value: "Превращаю хаос в систему роста.",
+                icon: "📈"
+            },
+            "CMO": {
+                title: "Chief Marketing Officer",
+                description: "Стратег маркетинга. Строю экосистемы под рост бизнеса, соединяя бренд и продажи.",
+                experience: ["AB InBev, Philip Morris, KFC", "CRM, performance, digital-стратегии", "GTM и медиапланирование"],
+                value: "Маркетинг как главный драйвер прибыли.",
+                icon: "🎯"
+            },
+            "COO / Partner": {
+                title: "COO / Operating Partner",
+                description: "Операционный партнёр собственника. Перестраиваю процессы и команды.",
+                experience: ["Трансформация отделов в MDP", "Консалтинг в сегменте SMB", "Собственный бизнес и развитие команд"],
+                value: "Делаю бизнес прозрачным и управляемым.",
+                icon: "⚙️"
+            },
+            "BizDev": {
+                title: "Head of Business Development",
+                description: "Строю системы привлечения клиентов. Архитектор сложных B2B продаж.",
+                experience: ["New business в BBDO", "Развитие ключевых клиентов в Dentsu", "Упаковка продуктов и масштабирование"],
+                value: "Создаю предсказуемый поток сделок.",
+                icon: "🤝"
+            },
+            "Consultant": {
+                title: "Strategic Consultant",
+                description: "Внешний стратег для собственников. Диагностика и поиск векторов роста.",
+                experience: ["Частная практика с собственниками", "Аудит бизнес-моделей", "Трансформация операционных моделей"],
+                value: "Делаю сложное простым и понятным.",
+                icon: "💎"
+            }
+        };
+    
+        function App() {
+            const [activeRole, setActiveRole] = useState("Growth / CCO");
+            const [isVisible, setIsVisible] = useState(true);
+            const content = PROFILE_CONTENT[activeRole];
+    
+            const handleRoleChange = (role) => {
+                if (role === activeRole) return;
+                setIsVisible(false);
+                setTimeout(() => {
+                    setActiveRole(role);
+                    setIsVisible(true);
+                }, 450);
+            };
+    
+            return (
+                <div className="relative">
+                    {/* HERO */}
+                    <section className="min-h-screen flex flex-col items-center justify-center text-center px-6 relative overflow-hidden">
+                        <div className="relative mb-14 group">
+                            <div className="absolute inset-0 bg-white/10 blur-[100px] rounded-full scale-125 opacity-30"></div>
+                            <div className="relative w-64 h-80 md:w-80 md:h-[420px] rounded-[3.5rem] overflow-hidden border border-white/10 shadow-2xl">
+                                <img 
+                                    src="https://raw.githubusercontent.com/azarenokk/portfolio/main/photo.png" 
+                                    className="w-full h-full object-cover grayscale contrast-125"
+                                    onError={(e) => e.target.src = "https://ui-avatars.com/api/?name=EA&background=111&color=fff&size=512"}
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-50"></div>
+                            </div>
+                        </div>
+                        <div className="space-y-8 relative z-10">
+                            <div className="inline-block px-5 py-2 rounded-full border border-white/5 bg-white/5 text-[10px] md:text-xs uppercase tracking-[0.6em] text-zinc-500 font-bold">Executive Profile</div>
+                            <h1 className="font-display text-6xl md:text-[9rem] tracking-tighter text-white leading-[0.8] text-glow">Евгений <br/> Азарёнок</h1>
+                            <p className="max-w-2xl mx-auto text-zinc-400 text-xl md:text-3xl font-light">Операционный руководитель роста.</p>
+                        </div>
+                    </section>
+    
+                    {/* CONTENT */}
+                    <section className="min-h-screen relative z-20">
+                        <nav className="sticky top-0 z-50 py-5 bg-black/60 backdrop-blur-2xl border-b border-white/5 overflow-x-auto no-scrollbar">
+                            <div className="flex justify-start md:justify-center gap-3 px-6 min-w-max mx-auto">
+                                {Object.keys(PROFILE_CONTENT).map((role) => (
+                                    <button 
+                                        key={role}
+                                        onClick={() => handleRoleChange(role)}
+                                        className={`px-6 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-500 border ${activeRole === role ? 'bg-white text-black border-white' : 'text-zinc-500 border-white/10 hover:text-white'}`}
+                                    >
+                                        {role.split(' / ')[0]}
+                                    </button>
+                                ))}
+                            </div>
+                        </nav>
+                        <main className="max-w-6xl mx-auto px-6 py-24 md:py-40">
+                            <div className={isVisible ? 'role-content-enter' : 'opacity-0'}>
+                                <div className="grid lg:grid-cols-12 gap-16 items-start">
+                                    <div className="lg:col-span-7 space-y-16">
+                                        <div className="flex items-center gap-8">
+                                            <span className="text-6xl md:text-8xl">{content.icon}</span>
+                                            <h2 className="text-5xl md:text-8xl font-bold tracking-tighter text-white">{content.title}</h2>
+                                        </div>
+                                        <p className="text-2xl md:text-4xl text-zinc-400 font-light italic">"{content.description}"</p>
+                                        <ul className="space-y-10">
+                                            {content.experience.map((ex, i) => (
+                                                <li key={i} className="flex items-start gap-8 text-2xl text-zinc-500 hover:text-white transition-colors">
+                                                    <div className="mt-4 w-2 h-2 rounded-full bg-zinc-800" />
+                                                    {ex}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                    <div className="lg:col-span-5 lg:sticky lg:top-40">
+                                        <div className="glass p-12 md:p-16 rounded-[4rem]">
+                                            <h3 className="text-zinc-600 uppercase text-[10px] tracking-widest font-bold mb-8">Value Proposition</h3>
+                                            <p className="text-3xl md:text-5xl font-medium text-white tracking-tighter">{content.value}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </section>
+    
+                    {/* CTA */}
+                    <section className="min-h-screen flex flex-col items-center justify-center text-center py-40">
+                        <h2 className="font-display text-8xl md:text-[12rem] text-white tracking-tighter mb-20">Let's Scale.</h2>
+                        <a href="https://t.me/azarenokk" target="_blank" className="px-16 py-8 bg-white text-black rounded-full font-bold text-2xl hover:scale-105 transition-transform">Написать в Telegram</a>
+                        <footer className="mt-40 text-zinc-800 text-[10px] uppercase tracking-widest">© {new Date().getFullYear()} Евгений Азарёнок</footer>
+                    </section>
+                </div>
+            );
+        }
+    
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+
 <script type="module" src="/index.tsx"></script>
+
 </body>
 </html>
