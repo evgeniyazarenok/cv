@@ -1,313 +1,318 @@
-
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Евгений Азарёнок | Executive Profile</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Fonts -->
+    <title>Евгений Азарёнок — Executive Profile</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #050505;
-            --accent-color: #ffffff;
+            --bg: #0a0a0b;
+            --surface: #161618;
+            --text-main: #f4f4f5;
+            --text-secondary: #71717a;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.6);
+            --border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
         body {
+            background-color: var(--bg);
+            color: var(--text-main);
             font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: #f5f5f5;
+            line-height: 1.5;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
-            margin: 0;
         }
 
-        .font-display { font-family: 'Playfair Display', serif; }
+        .container { width: 100%; max-width: 800px; margin: 0 auto; padding: 0 24px; }
 
-        /* Background mesh gradient */
-        .mesh-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            background: 
-                radial-gradient(at 0% 0%, hsla(253,16%,12%,1) 0, transparent 60%), 
-                radial-gradient(at 100% 0%, hsla(225,39%,10%,1) 0, transparent 60%), 
-                radial-gradient(at 50% 100%, hsla(339,49%,8%,1) 0, transparent 60%),
-                radial-gradient(at 0% 100%, hsla(260,30%,10%,1) 0, transparent 60%);
-            filter: blur(120px);
-            opacity: 0.8;
-            animation: mesh-motion 30s ease-in-out infinite alternate;
+        header.top-bar { padding: 48px 0 20px; }
+        .name-label { 
+            font-size: 14px; 
+            font-weight: 500; 
+            color: var(--text-secondary); 
+            text-transform: uppercase; 
+            letter-spacing: 0.2em; 
         }
 
-        @keyframes mesh-motion {
-            0% { transform: scale(1) translate(0, 0); }
-            50% { transform: scale(1.1) translate(2%, -2%); }
-            100% { transform: scale(1.05) translate(-1%, 1%); }
+        .hero { padding-bottom: 30px; }
+        #roleTitle { font-size: 38px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; line-height: 1.1; color: #fff; }
+        #positioning { font-size: 18px; color: var(--text-secondary); font-weight: 300; max-width: 650px; }
+
+        .nav-wrapper {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 11, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            margin: 0 -24px 40px;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .glass {
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(40px);
-            -webkit-backdrop-filter: blur(40px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        .role-selector { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 8px 0; }
+        .role-selector::-webkit-scrollbar { display: none; }
+
+        .role-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 10px 22px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .role-btn.active { 
+            background: var(--accent); 
+            color: #fff; 
+            border-color: var(--accent);
+            box-shadow: 0 0 25px var(--accent-glow), 0 0 10px rgba(59, 130, 246, 0.4);
+            transform: scale(1.02);
         }
 
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        .text-glow {
-            text-shadow: 0 0 50px rgba(255,255,255,0.2);
-        }
-
-        .role-content-enter {
-            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
+        #dynamicContent { animation: fadeIn 0.6s ease-out; }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); filter: blur(10px); }
-            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes line-flow {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(300%); }
+        section { margin-bottom: 60px; }
+        .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.15em;
+            margin-bottom: 24px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .label::after { content: ""; height: 1px; background: var(--border); flex-grow: 1; }
+
+        .grid-list { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 16px; 
+        }
+        .list-item { 
+            font-size: 16px; 
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 4px;
+        }
+        .list-item::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .exp-card { border-left: 1px solid var(--border); padding-left: 24px; margin-bottom: 40px; }
+        .exp-co { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #fff; }
+        .exp-date { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+        .exp-role { font-size: 15px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+        .bullets { list-style: none; }
+        .bullets li { font-size: 15px; color: #a1a1aa; margin-bottom: 10px; padding-left: 18px; position: relative; }
+        .bullets li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+        .res-tag { margin-top: 16px; padding: 14px; background: rgba(59, 130, 246, 0.08); border-radius: 8px; border-left: 3px solid var(--accent); font-size: 14px; color: #dbeafe; }
+
+        footer { padding: 60px 0 140px; text-align: center; overflow: hidden; }
+        .note-wrap { position: relative; display: inline-block; max-width: 100%; padding: 0 40px; }
+        .handwritten { font-family: 'Caveat', cursive; font-size: 26px; color: var(--accent); transform: rotate(-2deg); display: inline-block; line-height: 1.2; }
+        .arrow { position: absolute; width: 38px; top: -12px; right: 0px; transform: rotate(10deg); color: var(--accent); }
+
+        .cta-link { 
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 50px; 
+            color: #fff; 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 16px; 
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            padding: 18px 36px; 
+            border-radius: 100px; 
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            animation: pulse-glow 3s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 10px 40px rgba(59, 130, 246, 0.6); transform: scale(1.02); }
+            100% { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); transform: scale(1); }
+        }
+
+        @media (min-width: 768px) {
+            .grid-list { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+            #roleTitle { font-size: 52px; }
+            .handwritten { font-size: 32px; }
         }
     </style>
-
-    <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@19.0.0",
-    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/"
-  }
-}
-</script>
 </head>
 <body>
-    <div class="mesh-bg"></div>
-    <div id="root"></div>
 
-    <script type="module">
-        import React, { useState, useEffect } from 'react';
-        import ReactDOM from 'react-dom/client';
+    <div class="container">
+        <header class="top-bar"><div class="name-label">Евгений Азарёнок</div></header>
+        <div class="hero">
+            <h1 id="roleTitle">...</h1>
+            <p id="positioning">Загрузка профиля...</p>
+        </div>
+    </div>
 
-        // --- Data ---
-        const PROFILE_CONTENT = {
-            'Growth': {
-                title: "Head of Growth / CCO",
-                description: "Операционный руководитель роста. Строю и масштабирую системы выручки для растущих и трансформирующихся бизнесов.",
-                experience: [
-                    "MDP / BBDO — revenue-конвейер, сделки 20+ млн ₽",
-                    "Dentsu / AdWatch — бюджеты 15–30 млн ₽/мес",
-                    "Консалтинг — рост продаж и масштабирование юнитов"
-                ],
-                value: "Превращаю хаос в управляемую систему роста.",
-                icon: "📈"
+    <nav class="nav-wrapper">
+        <div class="container">
+            <div class="role-selector" id="roleSelector"></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="dynamicContent">
+            <section>
+                <div class="label">Компетенции</div>
+                <div class="grid-list" id="skillsGrid"></div>
+            </section>
+            <section>
+                <div class="label">Опыт в&nbsp;этой роли</div>
+                <div id="experienceList"></div>
+            </section>
+            <section>
+                <div class="label">Типовые задачи</div>
+                <div class="grid-list" id="tasksGrid"></div>
+            </section>
+            <section>
+                <div class="label">Ключевая ценность</div>
+                <div id="valueParagraph" style="font-size: 20px; font-weight: 300; font-style: italic; color: #e4e4e7; line-height: 1.6;"></div>
+            </section>
+        </div>
+
+        <footer>
+            <div class="note-wrap">
+                <div class="handwritten">Другие грани опыта&nbsp;— в&nbsp;меню выше</div>
+                <svg class="arrow" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 40C20 35 40 25 35 10M35 10L25 15M35 10L40 20" stroke-linecap="round"/></svg>
+            </div>
+            <br>
+            <a href="https://t.me/azarenokk" class="cta-link" target="_blank">
+                <span>Обсудить проект в&nbsp;Telegram</span>
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        const DATA = {
+            growth: {
+                label: "Рост / Коммерция",
+                title: "Руководитель по&nbsp;росту",
+                pos: "Строю и&nbsp;масштабирую систему выручки, объединяя маркетинг, продажи и&nbsp;операционные процессы в&nbsp;единую модель.",
+                skills: ["Архитектура доходов", "Стратегия роста", "Масштабирование команд", "Вывод продуктов на&nbsp;рынок", "Экономика бизнеса"],
+                tasks: ["Перевод продаж в&nbsp;управляемый конвейер", "Прогнозирование прибыли", "Запуск новых каналов привлечения"],
+                value: "Каждый блок процессов становится понятным и&nbsp;управляемым рычагом для роста прибыли.",
+                exp: [{ co: "MDP (ex&nbsp;BBDO)", date: "2021-2025", role: "Head of&nbsp;Growth", bullets: ["Перестроил функцию Нового бизнеса в&nbsp;Отдел развития","Запустил систему прогнозирования и&nbsp;приоритизации доходов"], res: "Сохранение устойчивости бизнеса и&nbsp;выручки группы в&nbsp;период кризиса." }]
             },
-            'CMO': {
-                title: "Chief Marketing Officer",
-                description: "Стратег маркетинга с международным опытом. Строю маркетинговые экосистемы под рост бизнеса.",
-                experience: [
-                    "AB InBev, Philip Morris, KFC, Ростелеком",
-                    "CRM, performance, digital-стратегии",
-                    "GTM, медиапланирование на федеральном уровне"
-                ],
-                value: "Соединяю бренд, performance и реальные продажи.",
-                icon: "🎯"
+            cmo: {
+                label: "Маркетинг",
+                title: "Директор по&nbsp;маркетингу",
+                pos: "Маркетинговый стратег и&nbsp;практик. Строю экосистемы продвижения и&nbsp;решаю задачи как для корпораций, так и&nbsp;для малого бизнеса.",
+                skills: ["Цифровой и&nbsp;оффлайн маркетинг", "Бренд и&nbsp;охватные кампании", "Узнаваемость и&nbsp;продажи", "Работа с&nbsp;текущей базой"],
+                tasks: ["Клиентский сервис и&nbsp;удержание", "Стратегическое и&nbsp;тактическое планирование", "Сквозная аналитика"],
+                value: "Создаю прозрачный и&nbsp;эффективный маркетинг, который одинаково хорошо работает и&nbsp;на&nbsp;имидж, и&nbsp;на&nbsp;кассу.",
+                exp: [
+                    { co: "Dentsu / AdWatch", date: "2013-2019", role: "Account Group Head", bullets: ["Комплексная поддержка: Phillip Morris, Ростелеком, KFC, Aeroflot", "Управление рекламными стратегиями и&nbsp;бюджетами", "Адаптация глобальных подходов под задачи локального рынка"], res: "Рост эффективности рекламных инвестиций более чем на&nbsp;20%." },
+                    { co: "MDP (ex&nbsp;BBDO Group)", date: "2021-2025", role: "Стратег", bullets: ["Разработка маркетинговых планов для ключевых клиентов группы", "Контроль качества реализации сложных кампаний", "Работа с&nbsp;крупным девелопментом, FMCG, авто и&nbsp;банками"], res: "Удержание и&nbsp;развитие портфеля крупнейших заказчиков." },
+                    { co: "Частная практика", date: "2019-н.в.", role: "Внешний директор по&nbsp;маркетингу", bullets: ["Ведение прямых клиентов в&nbsp;малом и&nbsp;среднем бизнесе", "Упаковка продуктов и&nbsp;настройка воронок продаж", "Оптимизация стоимости заявки и&nbsp;масштабирование трафика"], res: "Кратный рост продаж за&nbsp;счет наведения порядка в&nbsp;маркетинге." }
+                ]
             },
-            'COO': {
-                title: "COO / Operating Partner",
-                description: "Операционный партнёр собственника. Перестраиваю процессы и команды для максимальной эффективности.",
-                experience: [
-                    "Трансформация отделов в MDP",
-                    "Консалтинг в сегменте SMB",
-                    "Собственный бизнес и развитие команд"
-                ],
-                value: "Делаю бизнес прозрачным и управляемым.",
-                icon: "⚙️"
+            coo: {
+                label: "Операционка",
+                title: "Операционный директор",
+                pos: "Навожу порядок в&nbsp;процессах, командах и&nbsp;регламентах. Убираю хаос и&nbsp;работу в&nbsp;режиме «пожара».",
+                skills: ["Проектирование процессов", "Структура организации", "Системы KPI и&nbsp;мотивации", "Управление изменениями"],
+                tasks: ["Устранение выгорания команд", "Оптимизация структуры отделов", "Внедрение рабочих правил и&nbsp;регламентов"],
+                value: "Делаю бизнес прозрачным, предсказуемым и&nbsp;понятным для собственника.",
+                exp: [
+                    { co: "MDP / BBDO", date: "2021-2025", role: "Руководитель развития", bullets: ["Оптимизировал работу с&nbsp;входящим потоком задач", "Внедрил прозрачные правила взаимодействия отделов"], res: "Снижение хаоса, рост качества продукта и&nbsp;предсказуемость сроков." },
+                    { co: "Частная практика", date: "2019-н.в.", role: "Операционный партнер", bullets: ["Диагностика и&nbsp;настройка архитектуры процессов", "Реструктуризация команд под новые задачи", "Оптимизация текущей операционной деятельности"], res: "Высвобождение ресурсов и&nbsp;фокус команды на&nbsp;главных целях." }
+                ]
             },
-            'BizDev': {
-                title: "Head of Business Development",
-                description: "Строю системы привлечения клиентов и партнёров. Архитектор сложных B2B продаж.",
-                experience: [
-                    "New business в BBDO — системный подход к продажам",
-                    "Развитие ключевых клиентов в Dentsu",
-                    "Упаковка продуктов и масштабирование сделок"
-                ],
-                value: "Создаю предсказуемый и растущий поток сделок.",
-                icon: "🤝"
+            bizdev: {
+                label: "Развитие",
+                title: "Директор по&nbsp;развитию",
+                pos: "Системно привлекаю крупных клиентов и&nbsp;выстраиваю стратегические партнерства.",
+                skills: ["Привлечение новых клиентов", "Работа с&nbsp;тендерами", "Партнерские программы", "Структурирование сделок"],
+                tasks: ["Выигрыш крупных контрактов (от&nbsp;20&nbsp;млн)", "Разработка новых продуктовых линеек", "Настройка воронки продаж"],
+                value: "Создаю систему, в&nbsp;которой крупные контракты становятся закономерностью, а&nbsp;не&nbsp;случайностью.",
+                exp: [{ co: "MDP / ex-BBDO", date: "2021-2025", role: "Head of&nbsp;Development", bullets: ["Участие в&nbsp;тендерах для крупнейших брендов", "Разработка стратегий для новых рыночных ниш"], res: "Диверсификация доходово и&nbsp;выход в&nbsp;новые сегменты рынка." }]
             },
-            'Consultant': {
-                title: "Strategic Consultant",
-                description: "Внешний стратег для собственников. Диагностика, трансформация моделей и поиск векторов роста.",
-                experience: [
-                    "Частная практика — работа со стейкхолдерами",
-                    "Диагностика и аудит бизнес-моделей",
-                    "Трансформация операционных моделей компаний"
-                ],
-                value: "Делаю сложное простым и понятным для внедрения.",
-                icon: "💎"
+            crisis: {
+                label: "Кризис-менеджмент",
+                title: "Антикризисный менеджер",
+                pos: "Решаю критические задачи, когда времени нет, а&nbsp;результат нужен был вчера.",
+                skills: ["Экстренное спасение проектов", "Быстрые решения", "Оптимизация ресурсов", "Выход из&nbsp;тупиковых ситуаций"],
+                tasks: ["Запуски в&nbsp;сверхсжатые сроки", "Спасение горящих дедлайнов", "Сборка смыслов из&nbsp;хаоса"],
+                value: "Гарантирую результат там, где другие пасуют из-за неопределенности или нехватки времени.",
+                exp: [{ co: "ASAP Projects", date: "2018-2024", role: "Problem Solver", bullets: ["Реализация спецпроектов в&nbsp;сжатые сроки", "Подготовка презентаций и&nbsp;стратегий 'на&nbsp;вчера'"], res: "100% проектов доведено до&nbsp;релиза без потери качества." }]
+            },
+            consultant: {
+                label: "Консалтинг",
+                title: "Стратегический консультант",
+                pos: "Внешний эксперт для глубокой диагностики бизнеса и&nbsp;его трансформации.",
+                skills: ["Аудит бизнеса", "Стратегические сессии", "Обучение руководителей", "Поиск точек роста"],
+                tasks: ["Проведение сессий планирования", "Аудит маркетинга и&nbsp;продаж", "Проектирование изменений"],
+                value: "Даю собственнику объективный взгляд на&nbsp;бизнес и&nbsp;пошаговый план по&nbsp;его трансформации.",
+                exp: [{ co: "Mavens / Частная практика", date: "2019-н.в.", role: "Консультант", bullets: ["Анализ и&nbsp;оптимизация оргструктуры", "Подготовка стратегий выхода на&nbsp;новые рынки"], res: "Кратный рост эффективности за&nbsp;счет устранения системных ошибок." }]
             }
         };
 
-        const App = () => {
-            const [activeRole, setActiveRole] = useState('Growth');
-            const [isVisible, setIsVisible] = useState(true);
-            
-            const content = PROFILE_CONTENT[activeRole];
+        function switchRole(key, btn) {
+            const data = DATA[key];
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
 
-            const handleRoleChange = (role) => {
-                if (role === activeRole) return;
-                setIsVisible(false);
-                setTimeout(() => {
-                    setActiveRole(role);
-                    setIsVisible(true);
-                }, 450);
-            };
-
-            return (
-                <div className="relative">
-                    {/* SCREEN 1: INTRO */}
-                    <section className="min-h-screen flex flex-col items-center justify-center text-center px-6 relative overflow-hidden">
-                        <div className="relative mb-14 group">
-                            <div className="absolute inset-0 bg-white/10 blur-[100px] rounded-full scale-125 opacity-30 group-hover:opacity-70 transition-opacity duration-1000"></div>
-                            <div className="relative w-64 h-80 md:w-80 md:h-[420px] rounded-[3.5rem] overflow-hidden border border-white/10 shadow-[0_50px_100px_rgba(0,0,0,0.6)] transform transition-all duration-1000 group-hover:scale-[1.03]">
-                                <img 
-                                    src="photo.jpg" 
-                                    alt="Евгений Азарёнок"
-                                    className="w-full h-full object-cover grayscale contrast-125 brightness-105"
-                                    onError={(e) => {
-                                        e.target.src = "https://ui-avatars.com/api/?name=EA&background=111&color=fff&size=512";
-                                    }}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-50"></div>
-                            </div>
-                        </div>
-                        
-                        <div className="space-y-8 relative z-10">
-                            <div className="inline-block px-5 py-2 rounded-full border border-white/5 bg-white/5 text-[10px] md:text-xs uppercase tracking-[0.6em] text-zinc-500 font-bold backdrop-blur-md">
-                                Executive Portfolio
-                            </div>
-                            <h1 className="font-display text-7xl md:text-[10rem] tracking-tighter text-white leading-[0.8] md:leading-[0.75] text-glow mb-4">
-                                Евгений <br /> Азарёнок
-                            </h1>
-                            <p className="max-w-2xl mx-auto text-zinc-400 text-xl md:text-3xl font-light leading-relaxed">
-                                Операционный руководитель роста. <br /> 
-                                <span className="text-zinc-200 font-normal">Построение систем выручки с 15-летним бэкграундом.</span>
-                            </p>
-                        </div>
-
-                        {/* Scroll Indicator */}
-                        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-6 text-zinc-700">
-                            <span className="text-[10px] uppercase tracking-[0.8em] opacity-40">Scroll to Explore</span>
-                            <div className="w-px h-24 bg-gradient-to-b from-zinc-800 to-transparent relative overflow-hidden">
-                                <div className="absolute top-0 left-0 w-full h-1/3 bg-white/40 animate-[line-flow_3s_infinite]" />
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* SCREEN 2: DYNAMIC EXPERIENCE */}
-                    <section id="roles-section" className="min-h-screen relative z-20">
-                        <nav className="sticky top-0 z-50 py-5 bg-black/60 backdrop-blur-2xl border-b border-white/5 overflow-x-auto no-scrollbar">
-                            <div className="flex justify-start md:justify-center gap-3 px-6 min-w-max mx-auto">
-                                {Object.keys(PROFILE_CONTENT).map((role) => (
-                                    <button
-                                        key={role}
-                                        onClick={() => handleRoleChange(role)}
-                                        className={`px-6 py-3 rounded-full text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] transition-all duration-500 border ${
-                                            activeRole === role 
-                                            ? 'bg-white text-black border-white shadow-[0_15px_30px_rgba(255,255,255,0.1)] scale-105' 
-                                            : 'bg-transparent text-zinc-500 border-white/10 hover:border-white/30 hover:text-white'
-                                        }`}
-                                    >
-                                        {role}
-                                    </button>
-                                ))}
-                            </div>
-                        </nav>
-
-                        <main className="max-w-6xl mx-auto px-6 py-24 md:py-40">
-                            <div className={isVisible ? 'role-content-enter' : 'opacity-0 transition-all duration-500 transform scale-[0.98]'}>
-                                <div className="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
-                                    
-                                    <div className="lg:col-span-7 space-y-20">
-                                        <header className="space-y-10">
-                                            <div className="flex items-center gap-8">
-                                                <span className="text-6xl md:text-8xl drop-shadow-2xl">{content.icon}</span>
-                                                <h2 className="text-5xl md:text-8xl font-bold tracking-tighter text-white leading-tight">{content.title}</h2>
-                                            </div>
-                                            <p className="text-2xl md:text-4xl text-zinc-400 leading-snug font-light italic opacity-90">
-                                                &ldquo;{content.description}&rdquo;
-                                            </p>
-                                        </header>
-
-                                        <div className="space-y-12">
-                                            <h3 className="text-zinc-600 uppercase text-[10px] tracking-[0.6em] font-bold border-b border-white/5 pb-6">Релевантный опыт</h3>
-                                            <ul className="space-y-12">
-                                                {content.experience.map((item, idx) => (
-                                                    <li key={idx} className="flex items-start gap-10 group">
-                                                        <div className="mt-5 w-2 h-2 rounded-full bg-zinc-800 group-hover:bg-white transition-all duration-1000 shadow-[0_0_15px_transparent] group-hover:shadow-white" />
-                                                        <p className="text-2xl md:text-3xl text-zinc-500 group-hover:text-zinc-100 transition-colors duration-700 leading-snug font-light italic">
-                                                            {item}
-                                                        </p>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <div className="lg:col-span-5 lg:sticky lg:top-40">
-                                        <div className="glass p-12 md:p-16 rounded-[4rem] relative overflow-hidden group">
-                                            <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-3xl rounded-full -mr-16 -mt-16 group-hover:bg-white/10 transition-colors duration-1000"></div>
-                                            <h3 className="text-zinc-600 uppercase text-[10px] tracking-[0.6em] font-bold mb-10">Ключевая ценность</h3>
-                                            <p className="text-3xl md:text-5xl font-medium text-white tracking-tighter leading-[1.1]">
-                                                {content.value}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </main>
-                    </section>
-
-                    {/* FOOTER / CTA */}
-                    <section className="min-h-screen flex flex-col items-center justify-center text-center py-40 px-6">
-                        <h2 className="font-display text-8xl md:text-[14rem] text-white tracking-tighter mb-12 opacity-20 hover:opacity-100 transition-opacity duration-1000 cursor-default select-none">
-                            Let's Scale.
-                        </h2>
-                        <div className="flex flex-col md:flex-row gap-8 items-center">
-                            <a 
-                                href="https://t.me/azarenokk" 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="group relative px-16 py-8 bg-white text-black rounded-full font-bold text-2xl overflow-hidden transition-transform hover:scale-105"
-                            >
-                                <span className="relative z-10">Написать в Telegram</span>
-                                <div className="absolute inset-0 bg-zinc-200 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-                            </a>
-                            <p className="text-zinc-500 font-light text-xl">или посмотрите другие роли выше ↑</p>
-                        </div>
-                        <footer className="mt-60 text-zinc-800 text-[10px] uppercase tracking-[1em] font-medium">
-                            © {new Date().getFullYear()} Евгений Азарёнок — Executive Profile
-                        </footer>
-                    </section>
+            document.getElementById('roleTitle').innerHTML = data.title;
+            document.getElementById('positioning').innerHTML = data.pos;
+            document.getElementById('valueParagraph').innerHTML = data.value;
+            document.getElementById('skillsGrid').innerHTML = data.skills.map(s => `<div class="list-item">${s}</div>`).join('');
+            document.getElementById('tasksGrid').innerHTML = data.tasks.map(t => `<div class="list-item">${t}</div>`).join('');
+            document.getElementById('experienceList').innerHTML = data.exp.map(e => `
+                <div class="exp-card">
+                    <div class="exp-date">${e.date}</div>
+                    <div class="exp-co">${e.co}</div>
+                    <div class="exp-role">${e.role}</div>
+                    <ul class="bullets">${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+                    <div class="res-tag">${e.res}</div>
                 </div>
-            );
-        };
+            `).join('');
+        }
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(React.createElement(App));
+        const selector = document.getElementById('roleSelector');
+        Object.keys(DATA).forEach((key, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'role-btn' + (index === 0 ? ' active' : '');
+            btn.textContent = DATA[key].label;
+            btn.onclick = () => {
+                switchRole(key, btn);
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            };
+            selector.appendChild(btn);
+        });
+        
+        switchRole('growth');
     </script>
 </body>
 </html>
